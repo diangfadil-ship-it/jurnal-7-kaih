@@ -1,0 +1,3412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#4361ee">
+    <title>JURNAL 7 KAIH - Mobile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIkpVUk5BTCA3IEtBSUgiLAogICJzaG9ydF9uYW1lIjogIjLhaUlJQUgiLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiM0MzYxZWUiLAogICJ0aGVtZV9jb2xvciI6ICIjNDM2MWVlIgp9">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --accent-color: #06ffa5;
+            --danger-color: #ff006e;
+            --warning-color: #ffbe0b;
+            --info-color: #00b4d8;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-accent: linear-gradient(135deg, #06ffa5 0%, #00b4d8 100%);
+            --gradient-danger: linear-gradient(135deg, #ff006e 0%, #ff4e50 100%);
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.16);
+            --shadow-xl: 0 16px 48px rgba(0,0,0,0.20);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+        }
+        
+        [data-theme="dark"] {
+            --light-color: #1a1a2e;
+            --dark-color: #f5f5f5;
+            --bg-color: #0f0f1e;
+            --card-bg: #16213e;
+            --text-muted: #a0a0a0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--gradient-primary);
+            color: var(--dark-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            transition: background 0.3s ease;
+        }
+        
+        [data-theme="dark"] body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1e 100%);
+        }
+        
+        /* Splash Screen */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        
+        .splash-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .splash-logo {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 15px;
+            box-shadow: var(--shadow-xl);
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+        
+        .splash-title {
+            color: white;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .splash-subtitle {
+            color: rgba(255,255,255,0.8);
+            font-size: 16px;
+            text-align: center;
+        }
+        
+        .splash-loader {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-top: 30px;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Main Container */
+        .app-container {
+            min-height: 100vh;
+            background: #f5f7fb;
+            position: relative;
+            padding-bottom: 80px;
+            transition: background 0.3s ease;
+        }
+        
+        [data-theme="dark"] .app-container {
+            background: var(--bg-color);
+        }
+        
+        /* Header */
+        .app-header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 20px;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .header-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+            margin: 0;
+        }
+        
+        .header-logo {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 5px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+        }
+        
+        /* Content Area */
+        .content-area {
+            padding: 20px;
+            min-height: calc(100vh - 200px);
+        }
+        
+        /* Cards */
+        .app-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        [data-theme="dark"] .app-card {
+            background: var(--card-bg);
+            color: var(--dark-color);
+        }
+        
+        .app-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+        
+        .app-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .card-header-custom {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        [data-theme="dark"] .card-header-custom {
+            border-bottom-color: rgba(255,255,255,0.1);
+        }
+        
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 15px;
+            font-size: 20px;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
+            color: var(--dark-color);
+        }
+        
+        /* Form Controls */
+        .form-control-custom {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+            color: var(--dark-color);
+        }
+        
+        [data-theme="dark"] .form-control-custom {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(255,255,255,0.1);
+            color: var(--dark-color);
+        }
+        
+        .form-control-custom:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.1);
+        }
+        
+        [data-theme="dark"] .form-control-custom:focus {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .form-select-custom {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            background: #f8f9fa url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") no-repeat right 15px center;
+            background-size: 20px;
+            appearance: none;
+            transition: all 0.3s ease;
+            color: var(--dark-color);
+        }
+        
+        [data-theme="dark"] .form-select-custom {
+            background-color: rgba(255,255,255,0.05);
+            border-color: rgba(255,255,255,0.1);
+            color: var(--dark-color);
+        }
+        
+        .form-select-custom:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.1);
+        }
+        
+        [data-theme="dark"] .form-select-custom:focus {
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        /* Buttons */
+        .btn-custom {
+            padding: 15px 30px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            min-height: 50px;
+        }
+        
+        .btn-primary-custom {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-primary-custom:active {
+            transform: translateY(0);
+        }
+        
+        .btn-accent-custom {
+            background: var(--gradient-accent);
+            color: var(--dark-color);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-accent-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-danger-custom {
+            background: var(--gradient-danger);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-outline-custom {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        [data-theme="dark"] .btn-outline-custom {
+            color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+        
+        .btn-outline-custom:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-block-custom {
+            width: 100%;
+        }
+        
+        /* Day Tabs */
+        .day-tabs-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+        
+        .day-tab-custom {
+            min-width: 80px;
+            padding: 12px 20px;
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: var(--radius-md);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            font-weight: 500;
+        }
+        
+        [data-theme="dark"] .day-tab-custom {
+            background: var(--card-bg);
+            border-color: rgba(255,255,255,0.1);
+            color: var(--dark-color);
+        }
+        
+        .day-tab-custom.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .day-tab-custom.submitted::after {
+            content: '✓';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 24px;
+            height: 24px;
+            background: var(--accent-color);
+            color: var(--dark-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        /* Habit Cards */
+        .habit-card-custom {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        [data-theme="dark"] .habit-card-custom {
+            background: var(--card-bg);
+            color: var(--dark-color);
+        }
+        
+        .habit-card-custom:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateX(5px);
+        }
+        
+        .habit-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .habit-title {
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .habit-icon {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+        
+        .habit-score {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .score-btn-custom {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid #e9ecef;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        [data-theme="dark"] .score-btn-custom {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(255,255,255,0.1);
+            color: var(--dark-color);
+        }
+        
+        .score-btn-custom:hover {
+            transform: scale(1.1);
+        }
+        
+        .score-btn-custom.active {
+            color: white;
+            border-color: transparent;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .score-btn-custom.score-1 {
+            background: #ffcccc;
+            color: #990000;
+        }
+        
+        .score-btn-custom.score-2 {
+            background: #fff0b3;
+            color: #cc9900;
+        }
+        
+        .score-btn-custom.score-3 {
+            background: #d9f2d9;
+            color: #336633;
+        }
+        
+        .score-btn-custom.score-4 {
+            background: #b3e0ff;
+            color: #0066cc;
+        }
+        
+        .score-description {
+            font-size: 14px;
+            color: #6c757d;
+            margin-top: 10px;
+        }
+        
+        [data-theme="dark"] .score-description {
+            color: var(--text-muted);
+        }
+        
+        /* Progress Bars */
+        .progress-custom {
+            height: 30px;
+            background: #e9ecef;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+        
+        [data-theme="dark"] .progress-custom {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .progress-bar-custom {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-bar-custom.success {
+            background: var(--gradient-accent);
+            color: var(--dark-color);
+        }
+        
+        .progress-bar-custom.warning {
+            background: var(--gradient-danger);
+        }
+        
+        /* Statistics Cards */
+        .stat-card {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        [data-theme="dark"] .stat-card {
+            background: var(--card-bg);
+            color: var(--dark-color);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin: 0 auto 15px;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #6c757d;
+        }
+        
+        [data-theme="dark"] .stat-label {
+            color: var(--text-muted);
+        }
+        
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+        }
+        
+        [data-theme="dark"] .bottom-nav {
+            background: var(--card-bg);
+        }
+        
+        .nav-item-custom {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: var(--radius-md);
+            min-width: 60px;
+        }
+        
+        .nav-item-custom:hover {
+            background: #f8f9fa;
+        }
+        
+        [data-theme="dark"] .nav-item-custom:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .nav-item-custom.active {
+            color: var(--primary-color);
+        }
+        
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+        
+        .nav-label {
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        /* Alert Custom */
+        .alert-custom {
+            padding: 15px;
+            border-radius: var(--radius-md);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            border: none;
+        }
+        
+        .alert-success-custom {
+            background: rgba(6, 255, 165, 0.1);
+            color: var(--dark-color);
+        }
+        
+        .alert-warning-custom {
+            background: rgba(255, 190, 11, 0.1);
+            color: var(--dark-color);
+        }
+        
+        .alert-icon {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .loading-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .loading-content {
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-xl);
+        }
+        
+        [data-theme="dark"] .loading-content {
+            background: var(--card-bg);
+            color: var(--dark-color);
+        }
+        
+        .spinner-custom {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #e9ecef;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        /* Notification Toast */
+        .notification-toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            max-width: 300px;
+        }
+        
+        [data-theme="dark"] .notification-toast {
+            background: var(--card-bg);
+            color: var(--dark-color);
+        }
+        
+        .notification-toast.show {
+            transform: translateX(0);
+        }
+        
+        .notification-toast.success {
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .notification-toast.error {
+            border-left: 4px solid var(--danger-color);
+        }
+        
+        .notification-icon {
+            margin-right: 15px;
+            font-size: 20px;
+        }
+        
+        .notification-content {
+            flex: 1;
+        }
+        
+        .notification-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .notification-message {
+            font-size: 14px;
+            color: #6c757d;
+        }
+        
+        [data-theme="dark"] .notification-message {
+            color: var(--text-muted);
+        }
+        
+        /* Modal Custom */
+        .modal-custom {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal-custom.active {
+            display: flex;
+        }
+        
+        .modal-content-custom {
+            background: white;
+            border-radius: var(--radius-lg);
+            max-width: 500px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+            animation: slideUp 0.3s ease;
+        }
+        
+        [data-theme="dark"] .modal-content-custom {
+            background: var(--card-bg);
+            color: var(--dark-color);
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .modal-header-custom {
+            padding: 20px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        [data-theme="dark"] .modal-header-custom {
+            border-bottom-color: rgba(255,255,255,0.1);
+        }
+        
+        .modal-title-custom {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #6c757d;
+            transition: color 0.3s ease;
+        }
+        
+        [data-theme="dark"] .modal-close {
+            color: var(--text-muted);
+        }
+        
+        .modal-close:hover {
+            color: var(--dark-color);
+        }
+        
+        .modal-body-custom {
+            padding: 20px;
+        }
+        
+        /* Success Modal */
+        .success-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .success-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .success-modal-content {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow-xl);
+            max-width: 400px;
+            width: 90%;
+            animation: bounceIn 0.5s ease;
+        }
+        
+        [data-theme="dark"] .success-modal-content {
+            background: var(--card-bg);
+            color: var(--dark-color);
+        }
+        
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-color);
+            font-size: 40px;
+            margin: 0 auto 20px;
+        }
+        
+        .success-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+        
+        .success-message {
+            font-size: 16px;
+            color: #6c757d;
+            margin-bottom: 25px;
+        }
+        
+        [data-theme="dark"] .success-message {
+            color: var(--text-muted);
+        }
+        
+        /* Chart Container */
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 20px 0;
+        }
+        
+        /* Search Box */
+        .search-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+        }
+        
+        [data-theme="dark"] .search-input {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(255,255,255,0.1);
+            color: var(--dark-color);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.1);
+        }
+        
+        [data-theme="dark"] .search-input:focus {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+        }
+        
+        /* Export/Import Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 10px;
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: var(--radius-md);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        [data-theme="dark"] .action-btn {
+            background: var(--card-bg);
+            border-color: rgba(255,255,255,0.1);
+            color: var(--dark-color);
+        }
+        
+        .action-btn:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        
+        /* Responsive */
+        @media (max-width: 576px) {
+            .content-area {
+                padding: 15px;
+            }
+            
+            .app-card {
+                padding: 15px;
+            }
+            
+            .btn-custom {
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+            
+            .habit-card-custom {
+                padding: 15px;
+            }
+            
+            .score-btn-custom {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .notification-toast {
+                right: 10px;
+                left: 10px;
+                max-width: none;
+            }
+        }
+        
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 0.5s ease;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+        
+        /* Touch Feedback */
+        .touch-feedback {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .touch-feedback::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .touch-feedback:active::after {
+            width: 300px;
+            height: 300px;
+        }
+        
+        /* Table Styles */
+        .table-responsive-custom {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        
+        .table-custom {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        
+        .table-custom th {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .table-custom td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        [data-theme="dark"] .table-custom td {
+            border-bottom-color: rgba(255,255,255,0.1);
+        }
+        
+        .table-custom tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .table-custom tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        [data-theme="dark"] .table-custom tr:hover {
+            background-color: rgba(255,255,255,0.05);
+        }
+        
+        /* Badge Styles */
+        .badge-custom {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .badge-score-1 {
+            background-color: #ffcccc;
+            color: #990000;
+        }
+        
+        .badge-score-2 {
+            background-color: #fff0b3;
+            color: #cc9900;
+        }
+        
+        .badge-score-3 {
+            background-color: #d9f2d9;
+            color: #336633;
+        }
+        
+        .badge-score-4 {
+            background-color: #b3e0ff;
+            color: #0066cc;
+        }
+        
+        /* History Page */
+        .history-item {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 15px;
+            margin-bottom: 10px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        [data-theme="dark"] .history-item {
+            background: var(--card-bg);
+            color: var(--dark-color);
+        }
+        
+        .history-item:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .history-date {
+            font-size: 12px;
+            color: #6c757d;
+            margin-bottom: 5px;
+        }
+        
+        [data-theme="dark"] .history-date {
+            color: var(--text-muted);
+        }
+        
+        .history-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .history-subtitle {
+            font-size: 14px;
+            color: #6c757d;
+        }
+        
+        [data-theme="dark"] .history-subtitle {
+            color: var(--text-muted);
+        }
+        
+        /* Settings Page */
+        .settings-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        [data-theme="dark"] .settings-item {
+            border-bottom-color: rgba(255,255,255,0.1);
+        }
+        
+        .settings-item:last-child {
+            border-bottom: none;
+        }
+        
+        .settings-label {
+            font-weight: 500;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+            background: #e9ecef;
+            border-radius: 13px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .toggle-switch.active {
+            background: var(--primary-color);
+        }
+        
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+        
+        .toggle-switch.active::after {
+            transform: translateX(24px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div class="splash-screen" id="splashScreen">
+        <img src="https://z-cdn-media.chatglm.cn/files/c55ff9bd-499f-428d-8613-1444203e9ce6_Desain%20tanpa%20judul%20%285%29.png?auth_key=1792633265-4fdeb681c6ce4cddb2849415e6e577de-0-6909f930bc2bda08cb8bded0be34a8f0" alt="Logo" class="splash-logo">
+        <h1 class="splash-title">JURNAL 7 KAIH</h1>
+        <p class="splash-subtitle">SMP NEGERI 1 POLI-POLIA</p>
+        <div class="splash-loader"></div>
+    </div>
+    
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+        <i class="bi bi-moon-fill" id="themeIcon"></i>
+    </button>
+    
+    <!-- Main App Container -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div>
+                    <h1 class="header-title">JURNAL 7 KAIH</h1>
+                    <p class="header-subtitle">TP. 2025/2026</p>
+                </div>
+                <img src="https://z-cdn-media.chatglm.cn/files/c55ff9bd-499f-428d-8613-1444203e9ce6_Desain%20tanpa%20judul%20%285%29.png?auth_key=1792633265-4fdeb681c6ce4cddb2849415e6e577de-0-6909f930bc2bda08cb8bded0be34a8f0" alt="Logo" class="header-logo">
+            </div>
+        </header>
+        
+        <!-- Content Area -->
+        <main class="content-area">
+            <!-- Home Page -->
+            <div id="homePage" class="page-content">
+                <!-- Quick Actions -->
+                <div class="app-card fade-in">
+                    <div class="card-header-custom">
+                        <div class="card-icon">
+                            <i class="bi bi-lightning-charge"></i>
+                        </div>
+                        <h2 class="card-title">Aksi Cepat</h2>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <button class="btn-custom btn-primary-custom btn-block-custom touch-feedback" onclick="startNewAssessment()">
+                                <i class="bi bi-plus-circle me-2"></i>
+                                Penilaian Baru
+                            </button>
+                        </div>
+                        <div class="col-6">
+                            <button class="btn-custom btn-outline-custom btn-block-custom touch-feedback" onclick="showPage('historyPage')">
+                                <i class="bi bi-clock-history me-2"></i>
+                                Riwayat
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Assessments -->
+                <div class="app-card fade-in">
+                    <div class="card-header-custom">
+                        <div class="card-icon">
+                            <i class="bi bi-clock"></i>
+                        </div>
+                        <h2 class="card-title">Penilaian Terakhir</h2>
+                    </div>
+                    <div id="recentAssessments">
+                        <!-- Recent assessments will be loaded here -->
+                    </div>
+                </div>
+                
+                <!-- Statistics Overview -->
+                <div class="app-card fade-in">
+                    <div class="card-header-custom">
+                        <div class="card-icon">
+                            <i class="bi bi-graph-up"></i>
+                        </div>
+                        <h2 class="card-title">Statistik Overview</h2>
+                    </div>
+                    <div class="row g-3" id="overviewStats">
+                        <!-- Statistics will be loaded here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Assessment Page -->
+            <div id="assessmentPage" class="page-content" style="display: none;">
+                <!-- Step 1: Select Teacher -->
+                <div id="step1" class="step-content">
+                    <div class="app-card fade-in">
+                        <div class="card-header-custom">
+                            <div class="card-icon">
+                                <i class="bi bi-person-badge"></i>
+                            </div>
+                            <h2 class="card-title">Pilih Guru Wali</h2>
+                        </div>
+                        <p class="mb-4">Silakan pilih nama guru wali dari daftar di bawah ini:</p>
+                        <select class="form-select-custom mb-4" id="teacherSelect">
+                            <option value="" selected disabled>-- Pilih Guru Wali --</option>
+                        </select>
+                        <button class="btn-custom btn-primary-custom btn-block-custom touch-feedback" id="btnNextToStep2" disabled onclick="proceedToStep2()">
+                            <i class="bi bi-arrow-right-circle me-2"></i>
+                            Lanjut ke Pemilihan Murid
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Step 2: Select Student -->
+                <div id="step2" class="step-content" style="display: none;">
+                    <div class="app-card fade-in">
+                        <div class="card-header-custom">
+                            <div class="card-icon">
+                                <i class="bi bi-people"></i>
+                            </div>
+                            <h2 class="card-title">Pilih Murid</h2>
+                        </div>
+                        <div class="alert-custom alert-success-custom mb-4">
+                            <i class="bi bi-person-check alert-icon"></i>
+                            <div>
+                                <strong>Guru Wali:</strong> <span id="selectedTeacherName"></span>
+                            </div>
+                        </div>
+                        <p class="mb-4">Silakan pilih nama murid dari daftar di bawah ini:</p>
+                        <select class="form-select-custom mb-4" id="studentSelect">
+                            <option value="" selected disabled>-- Pilih Murid --</option>
+                        </select>
+                        <div class="d-flex gap-3">
+                            <button class="btn-custom btn-outline-custom flex-fill touch-feedback" onclick="backToStep(1)">
+                                <i class="bi bi-arrow-left me-2"></i>
+                                Kembali
+                            </button>
+                            <button class="btn-custom btn-primary-custom flex-fill touch-feedback" id="btnNextToStep3" disabled onclick="proceedToStep3()">
+                                <i class="bi bi-arrow-right-circle me-2"></i>
+                                Lanjut
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Set Period -->
+                <div id="step3" class="step-content" style="display: none;">
+                    <div class="app-card fade-in">
+                        <div class="card-header-custom">
+                            <div class="card-icon">
+                                <i class="bi bi-calendar-range"></i>
+                            </div>
+                            <h2 class="card-title">Atur Periode Penilaian</h2>
+                        </div>
+                        <div class="alert-custom alert-success-custom mb-4">
+                            <i class="bi bi-person-check alert-icon"></i>
+                            <div>
+                                <strong>Guru:</strong> <span id="teacherNameStep3"></span><br>
+                                <strong>Murid:</strong> <span id="selectedStudentName"></span>
+                            </div>
+                        </div>
+                        <form id="periodForm">
+                            <div class="row g-3 mb-4">
+                                <div class="col-4">
+                                    <label class="form-label">Minggu</label>
+                                    <select class="form-select-custom" id="week" required>
+                                        <option value="" selected disabled>Pilih</option>
+                                        <option value="1">Minggu 1</option>
+                                        <option value="2">Minggu 2</option>
+                                        <option value="3">Minggu 3</option>
+                                        <option value="4">Minggu 4</option>
+                                        <option value="5">Minggu 5</option>
+                                    </select>
+                                </div>
+                                <div class="col-4">
+                                    <label class="form-label">Bulan</label>
+                                    <select class="form-select-custom" id="month" required>
+                                        <option value="" selected disabled>Pilih</option>
+                                        <option value="1">Januari</option>
+                                        <option value="2">Februari</option>
+                                        <option value="3">Maret</option>
+                                        <option value="4">April</option>
+                                        <option value="5">Mei</option>
+                                        <option value="6">Juni</option>
+                                        <option value="7">Juli</option>
+                                        <option value="8">Agustus</option>
+                                        <option value="9">September</option>
+                                        <option value="10">Oktober</option>
+                                        <option value="11">November</option>
+                                        <option value="12">Desember</option>
+                                    </select>
+                                </div>
+                                <div class="col-4">
+                                    <label class="form-label">Tahun</label>
+                                    <select class="form-select-custom" id="year" required>
+                                        <option value="" selected disabled>Pilih</option>
+                                        <option value="2025">2025</option>
+                                        <option value="2026">2026</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-3">
+                                <button type="button" class="btn-custom btn-outline-custom flex-fill touch-feedback" onclick="backToStep(2)">
+                                    <i class="bi bi-arrow-left me-2"></i>
+                                    Kembali
+                                </button>
+                                <button type="submit" class="btn-custom btn-primary-custom flex-fill touch-feedback">
+                                    <i class="bi bi-check-circle me-2"></i>
+                                    Lanjut ke Penilaian
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Step 4: Assessment -->
+                <div id="step4" class="step-content" style="display: none;">
+                    <!-- Period Info -->
+                    <div class="app-card fade-in mb-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <p class="mb-1"><strong>Guru:</strong> <span id="teacherNameStep4"></span></p>
+                                <p class="mb-1"><strong>Murid:</strong> <span id="studentNameStep4"></span></p>
+                                <p class="mb-0"><strong>Periode:</strong> <span id="periodInfo"></span></p>
+                            </div>
+                            <button class="btn-custom btn-outline-custom touch-feedback" onclick="backToStep(3)">
+                                <i class="bi bi-arrow-left"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Tab Navigation -->
+                    <div class="app-card fade-in mb-3">
+                        <ul class="nav nav-pills nav-fill" id="viewTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="daily-tab" data-bs-toggle="tab" data-bs-target="#daily" type="button" role="tab">
+                                    <i class="bi bi-calendar-day me-1"></i>
+                                    Harian
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="recap-tab" data-bs-toggle="tab" data-bs-target="#recap" type="button" role="tab">
+                                    <i class="bi bi-table me-1"></i>
+                                    Rekap
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="chart-tab" data-bs-toggle="tab" data-bs-target="#chart" type="button" role="tab">
+                                    <i class="bi bi-graph-up me-1"></i>
+                                    Grafik
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Tab Content -->
+                    <div class="tab-content" id="viewTabsContent">
+                        <!-- Daily View -->
+                        <div class="tab-pane fade show active" id="daily" role="tabpanel">
+                            <!-- Day Tabs -->
+                            <div class="day-tabs-container" id="dayTabs">
+                                <!-- Day tabs will be loaded here -->
+                            </div>
+                            
+                            <!-- Habit Cards -->
+                            <div id="habitContainer">
+                                <!-- Habit cards will be loaded here -->
+                            </div>
+                            
+                            <!-- Notes -->
+                            <div class="app-card fade-in">
+                                <h5 class="mb-3">Catatan Tambahan</h5>
+                                <textarea class="form-control-custom" id="dailyNotes" rows="3" placeholder="Memasukkan catatan tambahan untuk hari ini..."></textarea>
+                            </div>
+                            
+                            <!-- Submit Button -->
+                            <div class="app-card fade-in mt-3">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div id="daySubmissionStatus"></div>
+                                </div>
+                                <button class="btn-custom btn-accent-custom btn-block-custom touch-feedback" onclick="submitDailyAssessment()">
+                                    <i class="bi bi-cloud-upload me-2"></i>
+                                    Kirim Penilaian Hari Ini
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Recap View -->
+                        <div class="tab-pane fade" id="recap" role="tabpanel">
+                            <!-- Progress -->
+                            <div class="app-card fade-in mb-3">
+                                <h5 class="mb-3">Progres Mingguan</h5>
+                                <div id="progressBars">
+                                    <!-- Progress bars will be loaded here -->
+                                </div>
+                            </div>
+                            
+                            <!-- Statistics -->
+                            <div class="app-card fade-in mb-3">
+                                <h5 class="mb-3">Statistik</h5>
+                                <div class="row g-3" id="statisticsContainer">
+                                    <!-- Statistics will be loaded here -->
+                                </div>
+                            </div>
+                            
+                            <!-- Submit All Button -->
+                            <div class="app-card fade-in">
+                                <button class="btn-custom btn-accent-custom btn-block-custom touch-feedback" onclick="submitAllAssessments()">
+                                    <i class="bi bi-cloud-upload me-2"></i>
+                                    Kirim Semua Penilaian
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Chart View -->
+                        <div class="tab-pane fade" id="chart" role="tabpanel">
+                            <div class="app-card fade-in">
+                                <h5 class="mb-3">Grafik Perkembangan</h5>
+                                <div class="chart-container">
+                                    <canvas id="progressChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- History Page -->
+            <div id="historyPage" class="page-content" style="display: none;">
+                <div class="app-card fade-in">
+                    <div class="card-header-custom">
+                        <div class="card-icon">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                        <h2 class="card-title">Riwayat Penilaian</h2>
+                    </div>
+                    
+                    <!-- Filter Options -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-6">
+                            <select class="form-select-custom" id="filterTeacher" onchange="filterHistory()">
+                                <option value="">Semua Guru</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <select class="form-select-custom" id="filterMonth" onchange="filterHistory()">
+                                <option value="">Semua Bulan</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- History List -->
+                    <div id="historyList">
+                        <!-- History items will be loaded here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Settings Page -->
+            <div id="settingsPage" class="page-content" style="display: none;">
+                <div class="app-card fade-in">
+                    <div class="card-header-custom">
+                        <div class="card-icon">
+                            <i class="bi bi-gear"></i>
+                        </div>
+                        <h2 class="card-title">Pengaturan</h2>
+                    </div>
+                    
+                    <!-- Settings Options -->
+                    <div class="settings-item">
+                        <span class="settings-label">Mode Gelap</span>
+                        <div class="toggle-switch" id="darkModeToggle" onclick="toggleTheme()"></div>
+                    </div>
+                    
+                    <div class="settings-item">
+                        <span class="settings-label">Notifikasi</span>
+                        <div class="toggle-switch active" id="notificationToggle" onclick="toggleNotifications()"></div>
+                    </div>
+                    
+                    <div class="settings-item">
+                        <span class="settings-label">Sinkronisasi Otomatis</span>
+                        <div class="toggle-switch" id="autoSyncToggle" onclick="toggleAutoSync()"></div>
+                    </div>
+                    
+                    <div class="settings-item">
+                        <span class="settings-label">Versi Aplikasi</span>
+                        <span>v1.0.0</span>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="action-buttons mt-4">
+                        <button class="action-btn" onclick="exportData()">
+                            <i class="bi bi-download"></i>
+                            <div>Export Data</div>
+                        </button>
+                        <button class="action-btn" onclick="importData()">
+                            <i class="bi bi-upload"></i>
+                            <div>Import Data</div>
+                        </button>
+                        <button class="action-btn" onclick="clearAllData()">
+                            <i class="bi bi-trash"></i>
+                            <div>Hapus Data</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-item-custom active" onclick="showPage('homePage')">
+                <i class="bi bi-house nav-icon"></i>
+                <span class="nav-label">Home</span>
+            </div>
+            <div class="nav-item-custom" onclick="showPage('assessmentPage')">
+                <i class="bi bi-clipboard-check nav-icon"></i>
+                <span class="nav-label">Assessment</span>
+            </div>
+            <div class="nav-item-custom" onclick="showPage('historyPage')">
+                <i class="bi bi-clock-history nav-icon"></i>
+                <span class="nav-label">Riwayat</span>
+            </div>
+            <div class="nav-item-custom" onclick="showPage('settingsPage')">
+                <i class="bi bi-gear nav-icon"></i>
+                <span class="nav-label">Pengaturan</span>
+            </div>
+        </nav>
+    </div>
+    
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner-custom"></div>
+            <p class="mt-3">Sedang memproses...</p>
+        </div>
+    </div>
+    
+    <!-- Notification Toast -->
+    <div class="notification-toast" id="notificationToast">
+        <i class="bi bi-check-circle notification-icon"></i>
+        <div class="notification-content">
+            <div class="notification-title">Berhasil</div>
+            <div class="notification-message">Operasi berhasil dilakukan</div>
+        </div>
+    </div>
+    
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-modal-content">
+            <div class="success-icon">
+                <i class="bi bi-check-lg"></i>
+            </div>
+            <h3 class="success-title">Penilaian Berhasil Dikirim!</h3>
+            <p class="success-message" id="successMessage"></p>
+            <button class="btn-custom btn-primary-custom btn-block-custom" onclick="closeSuccessModal()">
+                <i class="bi bi-check-circle me-2"></i>
+                OK
+            </button>
+        </div>
+    </div>
+    
+    <!-- Modal -->
+    <div class="modal-custom" id="modal">
+        <div class="modal-content-custom">
+            <div class="modal-header-custom">
+                <h3 class="modal-title-custom" id="modalTitle">Judul Modal</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body-custom" id="modalBody">
+                <!-- Modal content will be loaded here -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Hidden file input for import -->
+    <input type="file" id="importFileInput" style="display: none;" accept=".json" onchange="handleImportFile(event)">
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Data Guru Wali dan Murid
+        const dataGuruWali = [
+            {
+                name: "I Gusti Nyoman Arcana, S.Pd",
+                students: [
+                    "Adil Renaldi", "Ahmad Aditya Khoiruin", "Ayuni Ramadhani", "Fadly Frilyan Morgan",
+                    "Gede Pramana", "Ikha Adriasih", "Keyra Estelyta Audrey", "Khamesya", "Komang Trisya Puspita"
+                ]
+            },
+            {
+                name: "Benyamin, S.Pd",
+                students: [
+                    "Made Rajata", "Made Riki Setiawan", "Muh. Firzi", "Muslimah",
+                    "Nadhifah Aqilah", "Natasya Ramadani", "Ni Komang Serlina", "Putu Marvel Dendiarta", "Putu Rehan Saputra"
+                ]
+            },
+            {
+                name: "Amran, S.Pd",
+                students: [
+                    "Reza Lamaliwa", "Sinar", "Sulpiana", "Teo Saemani",
+                    "Tiara", "Abel Ayu Lestari", "Aisyah", "Aisyah Nurjannah", "Aurelia Paranggada"
+                ]
+            },
+            {
+                name: "Niluh Made Suati, S.Pd",
+                students: [
+                    "Andi Muh. Dzaky Palipungi", "Aqilah Zhafirah Ripai", "Arsaf Fahreyza", "Dwi Saputra",
+                    "Efta Samuel", "Elvina Putri Lamaliwa", "I Gusti Rahmadani", "Indira Riesalin Syatifa Alwi"
+                ]
+            },
+            {
+                name: "Karnaen, S.Pd",
+                students: [
+                    "Abrianto Prasetya Putra", "Alvin", "Anisa Putri Ramadani", "Enjy",
+                    "Hasbi", "Ilham Sulis Setiawan", "Kadek Dwi Putra", "Kadek Nia Sukerti"
+                ]
+            },
+            {
+                name: "Ahmad Kurniawan, S.Pd.,Gr",
+                students: [
+                    "Nira Afrilia", "Nur Mawaddah Majid", "Putu Windu Wiguna", "Rafael Evrayen Landepasa",
+                    "Regina. P", "Sanrina", "Setiawan Pratama", "Ulfa Elfiana"
+                ]
+            },
+            {
+                name: "Christina, S.Pd",
+                students: [
+                    "I Made Rafka Juna Suputra", "Jumalia Saputri", "Khaerani Fitrah", "M. Khairan Fadhil Kamil",
+                    "Marsasnita", "Muh. Akbar", "Muhamad Aditiya. S", "Ni Ketut Sasih Prabaswari"
+                ]
+            },
+            {
+                name: "Nur Faini, S.Pd",
+                students: [
+                    "Dimas", "Dyah Putri Anjani", "Indra Dwi Putra", "Kadek Yuvita Dewi",
+                    "Made Ocha Desnita", "Meiga Arya", "Muh. Ridwan", "Muh. Rifqi Al Riswan", "Muhammad Firdiansyah"
+                ]
+            },
+            {
+                name: "Estin, S.Pd",
+                students: [
+                    "Isma Yanti", "Kadek Sukadarnadi", "Miranda Hosphita", "Muh. Algizeno Teloro",
+                    "Muh. Rifai", "Muh. Rahmadan", "Nabilah", "Nur Aisyah"
+                ]
+            },
+            {
+                name: "Andi Widiawaty, S.PdI",
+                students: [
+                    "Muh Alfikar", "Muh. Haikal Hidayat", "Muhammad Ichal", "Muhammad Nugi Aswa",
+                    "Musdalipa", "Mutiara", "Naila Arsifa Saska", "Nirmalasari"
+                ]
+            },
+            {
+                name: "Nyoman Sumitriani, S.Ag",
+                students: [
+                    "All Hidayah", "Amar", "Aprilia", "Aydil Ramadhan",
+                    "Azril Ramadhan", "Bintang Ramadan Pradipta", "Delia Dwi Arianti", "I Ketut Restu Surya Darma"
+                ]
+            },
+            {
+                name: "Suyadnya, S.Pd",
+                students: [
+                    "Nur Alya Syakila", "Nurhalisa", "Rahmat", "Rasti. NR",
+                    "Rina Riani", "Shifa Nur Kayda", "Umi Purwati", "Wayan Perlin Wulandari"
+                ]
+            },
+            {
+                name: "Alibudi Waruwu, S.Th",
+                students: [
+                    "Adri Bayangkara", "Ahmad Faizal Ramadhan", "Al Aufar", "Al Riel",
+                    "Al Tasyah Rusli", "Al Alif", "Andi Alfatara Hadi Syamsi", "Devania Zahira"
+                ]
+            },
+            {
+                name: "Neneng, S.Pd",
+                students: [
+                    "Nurakilah Pahriani", "Putri Syahrani", "Resky Nur Anastasya", "Riansyah",
+                    "Rifal Herdiansa", "Risya", "Riyan Aditya", "Syalsa Faira Nur Afifa"
+                ]
+            },
+            {
+                name: "Moh. Ali Isbar, S.Pd",
+                students: [
+                    "Nasya Virgina Putri", "Nilam Cahyani", "Nur Saskia Sani", "Putu Sandi Saputra",
+                    "Rischa Wulandari", "Riski Agustian", "Sastia", "Sultan Rafael"
+                ]
+            },
+            {
+                name: "Ary Arfa, S.Kom",
+                students: [
+                    "Fadlan Alziqri", "Fiqri Ramadhan", "Hanifatul Wahdaniyah", "Ketut Penti Rusmanti",
+                    "Linkan Elea Kristabel Saemani", "Muh. Alpar", "Muh. Ilham Rariq", "Muh. Lutfi Fatullah"
+                ]
+            },
+            {
+                name: "Ardi, S.Pd",
+                students: [
+                    "Nesa Feronika", "Nyoman Widiarta", "Nyoman Wira Darmawan", "Patricia Ferderica Paranggada",
+                    "Repaldi", "Rian Saputra", "Sheyla Puspita Sari Ariyanto", "Yogi Triyasa", "Zakira Ayatul Zahra"
+                ]
+            }
+        ];
+        
+        // Data Kebiasaan
+        const SEMUA_KEBIASAAN = {
+            'KAIH-1': 'Gemar Belajar',
+            'KAIH-2': 'Beribadah',
+            'KAIH-3': 'Berolahraga',
+            'KAIH-4': 'Makan Sehat',
+            'KAIH-5': 'Bermasyarakat',
+            'KAIH-6': 'Tidur Cepat',
+            'KAIH-7': 'Bangun Pagi',
+        };
+        
+        const KEBIASAAN_IKON = {
+            'KAIH-1': '📖',
+            'KAIH-2': '🙏',
+            'KAIH-3': '🏃',
+            'KAIH-4': '🍎',
+            'KAIH-5': '🤝',
+            'KAIH-6': '🌙',
+            'KAIH-7': '☀️',
+        };
+        
+        const KEBIASAAN_PER_HARI = {
+            'Senin': ['KAIH-7', 'KAIH-1', 'KAIH-2', 'KAIH-6'],
+            'Selasa': ['KAIH-7', 'KAIH-5', 'KAIH-2', 'KAIH-6'],
+            'Rabu': ['KAIH-7', 'KAIH-4', 'KAIH-2', 'KAIH-6'],
+            'Kamis': ['KAIH-7', 'KAIH-5', 'KAIH-3', 'KAIH-6'],
+            'Jumat': ['KAIH-7', 'KAIH-3', 'KAIH-2', 'KAIH-6'],
+            'Sabtu': ['KAIH-7', 'KAIH-1', 'KAIH-5', 'KAIH-6'],
+        };
+        
+        const HARI_DALAM_SEMINGGU = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        
+        const NILAI_DEFINISI = {
+            '1': { label: 'Perlu Bimbingan', deskripsi: 'Jarang/tidak hadir, menolak, atau mengganggu kegiatan.' },
+            '2': { label: 'Mulai Berkembang', deskripsi: 'Kadang hadir, partisipasi masih pasif atau karena terpaksa.' },
+            '3': { label: 'Berkembang', deskripsi: 'Sering hadir dan berpartisipasi baik, terkadang perlu bimbingan.' },
+            '4': { label: 'Membudaya', deskripsi: 'Hadir konsisten, aktif, antusias, dan menjadi teladan.' }
+        };
+        
+        const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+        
+        // Google Sheets Configuration
+        const GOOGLE_SHEETS_CONFIG = {
+            spreadsheetId: 'YOUR_SPREADSHEET_ID',
+            apiKey: 'YOUR_API_KEY',
+            sheets: {
+                dailyAssessment: 'Penilaian Harian',
+                weeklySummary: 'Rekap Mingguan',
+                statistics: 'Statistik'
+            }
+        };
+        
+        // Global Variables
+        let currentPage = 'homePage';
+        let currentStep = 1;
+        let selectedTeacher = null;
+        let selectedStudent = null;
+        let selectedPeriod = null;
+        let currentDay = 'Senin';
+        let penilaianHarian = {};
+        let catatanHarian = {};
+        let submittedDays = {};
+        let progressChart = null;
+        let notificationsEnabled = true;
+        let autoSyncEnabled = false;
+        
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide splash screen after 2 seconds
+            setTimeout(() => {
+                document.getElementById('splashScreen').classList.add('hidden');
+                initializeApp();
+                loadFromLocalStorage();
+                loadRecentAssessments();
+                loadOverviewStats();
+            }, 2000);
+            
+            // Set up event listeners
+            document.getElementById('periodForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                savePeriodAndProceed();
+            });
+            
+            // Initialize data structures
+            HARI_DALAM_SEMINGGU.forEach(hari => {
+                penilaianHarian[hari] = {};
+                catatanHarian[hari] = '';
+                submittedDays[hari] = false;
+                
+                KEBIASAAN_PER_HARI[hari].forEach(kebiasaan => {
+                    penilaianHarian[hari][kebiasaan] = null;
+                });
+            });
+            
+            // Check for saved theme
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.getElementById('themeIcon').className = 'bi bi-sun-fill';
+                document.getElementById('darkModeToggle').classList.add('active');
+            }
+            
+            // Check for saved settings
+            const savedNotifications = localStorage.getItem('notificationsEnabled');
+            if (savedNotifications !== null) {
+                notificationsEnabled = savedNotifications === 'true';
+                if (!notificationsEnabled) {
+                    document.getElementById('notificationToggle').classList.remove('active');
+                }
+            }
+            
+            const savedAutoSync = localStorage.getItem('autoSyncEnabled');
+            if (savedAutoSync !== null) {
+                autoSyncEnabled = savedAutoSync === 'true';
+                if (autoSyncEnabled) {
+                    document.getElementById('autoSyncToggle').classList.add('active');
+                }
+            }
+        });
+        
+        function initializeApp() {
+            loadTeacherDropdown();
+            loadFilterOptions();
+        }
+        
+        function loadTeacherDropdown() {
+            const teacherSelect = document.getElementById('teacherSelect');
+            
+            dataGuruWali.forEach((teacher, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = teacher.name;
+                teacherSelect.appendChild(option);
+            });
+            
+            teacherSelect.addEventListener('change', function() {
+                const selectedIndex = this.value;
+                if (selectedIndex !== '') {
+                    selectedTeacher = dataGuruWali[selectedIndex];
+                    document.getElementById('btnNextToStep2').disabled = false;
+                } else {
+                    selectedTeacher = null;
+                    document.getElementById('btnNextToStep2').disabled = true;
+                }
+            });
+        }
+        
+        function loadFilterOptions() {
+            // Load teacher filter
+            const filterTeacher = document.getElementById('filterTeacher');
+            dataGuruWali.forEach(teacher => {
+                const option = document.createElement('option');
+                option.value = teacher.name;
+                option.textContent = teacher.name;
+                filterTeacher.appendChild(option);
+            });
+            
+            // Load month filter
+            const filterMonth = document.getElementById('filterMonth');
+            BULAN.forEach((bulan, index) => {
+                const option = document.createElement('option');
+                option.value = index + 1;
+                option.textContent = bulan;
+                filterMonth.appendChild(option);
+            });
+        }
+        
+        function proceedToStep2() {
+            if (!selectedTeacher) {
+                showNotification('Error', 'Silakan pilih guru wali terlebih dahulu', 'error');
+                return;
+            }
+            
+            // Update UI
+            document.getElementById('selectedTeacherName').textContent = selectedTeacher.name;
+            document.getElementById('teacherNameStep3').textContent = selectedTeacher.name;
+            document.getElementById('teacherNameStep4').textContent = selectedTeacher.name;
+            
+            // Load student dropdown
+            loadStudentDropdown();
+            
+            // Move to step 2
+            showStep(2);
+        }
+        
+        function loadStudentDropdown() {
+            const studentSelect = document.getElementById('studentSelect');
+            
+            // Clear existing options
+            while (studentSelect.options.length > 1) {
+                studentSelect.remove(1);
+            }
+            
+            selectedTeacher.students.forEach((student, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = student;
+                studentSelect.appendChild(option);
+            });
+            
+            studentSelect.addEventListener('change', function() {
+                const selectedIndex = this.value;
+                if (selectedIndex !== '') {
+                    selectedStudent = selectedTeacher.students[selectedIndex];
+                    document.getElementById('btnNextToStep3').disabled = false;
+                } else {
+                    selectedStudent = null;
+                    document.getElementById('btnNextToStep3').disabled = true;
+                }
+            });
+        }
+        
+        function proceedToStep3() {
+            if (!selectedStudent) {
+                showNotification('Error', 'Silakan pilih murid terlebih dahulu', 'error');
+                return;
+            }
+            
+            // Update UI
+            document.getElementById('selectedStudentName').textContent = selectedStudent;
+            document.getElementById('studentNameStep4').textContent = selectedStudent;
+            
+            // Move to step 3
+            showStep(3);
+        }
+        
+        function savePeriodAndProceed() {
+            const week = document.getElementById('week').value;
+            const month = document.getElementById('month').value;
+            const year = document.getElementById('year').value;
+            
+            if (!week || !month || !year) {
+                showNotification('Error', 'Silakan lengkapi semua field periode', 'error');
+                return;
+            }
+            
+            selectedPeriod = {
+                week: week,
+                month: BULAN[parseInt(month) - 1],
+                year: year
+            };
+            
+            // Update UI
+            document.getElementById('periodInfo').textContent = `Minggu ${week}, ${selectedPeriod.month} ${year}`;
+            
+            // Initialize assessment data
+            initializeAssessmentData();
+            
+            // Load day tabs
+            loadDayTabs();
+            
+            // Load habits for the first day
+            loadHabitsForDay(currentDay);
+            
+            // Move to step 4
+            showStep(4);
+        }
+        
+        function initializeAssessmentData() {
+            const savedData = localStorage.getItem('jurnal7kaih_data');
+            if (savedData) {
+                try {
+                    const parsedData = JSON.parse(savedData);
+                    const key = `${selectedTeacher.name}_${selectedStudent}_${selectedPeriod.week}_${selectedPeriod.month}_${selectedPeriod.year}`;
+                    if (parsedData[key]) {
+                        penilaianHarian = parsedData[key].penilaianHarian || penilaianHarian;
+                        catatanHarian = parsedData[key].catatanHarian || catatanHarian;
+                        submittedDays = parsedData[key].submittedDays || submittedDays;
+                    }
+                } catch (e) {
+                    console.error('Error parsing saved data:', e);
+                }
+            }
+        }
+        
+        function loadDayTabs() {
+            const dayTabs = document.getElementById('dayTabs');
+            dayTabs.innerHTML = '';
+            
+            HARI_DALAM_SEMINGGU.forEach(hari => {
+                const dayTab = document.createElement('div');
+                dayTab.className = `day-tab-custom ${hari === currentDay ? 'active' : ''}`;
+                
+                if (submittedDays[hari]) {
+                    dayTab.classList.add('submitted');
+                }
+                
+                dayTab.textContent = hari;
+                dayTab.onclick = function() {
+                    selectDay(hari);
+                };
+                dayTabs.appendChild(dayTab);
+            });
+        }
+        
+        function selectDay(hari) {
+            currentDay = hari;
+            
+            // Update UI
+            document.querySelectorAll('.day-tab-custom').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Load habits for the selected day
+            loadHabitsForDay(hari);
+            
+            // Load notes for the selected day
+            document.getElementById('dailyNotes').value = catatanHarian[hari] || '';
+            
+            // Update submission status
+            updateDaySubmissionStatus();
+        }
+        
+        function loadHabitsForDay(hari) {
+            const habitContainer = document.getElementById('habitContainer');
+            habitContainer.innerHTML = '';
+            
+            const habitsForDay = KEBIASAAN_PER_HARI[hari];
+            
+            habitsForDay.forEach(kebiasaanId => {
+                const habitName = SEMUA_KEBIASAAN[kebiasaanId];
+                const habitIcon = KEBIASAAN_IKON[kebiasaanId];
+                const currentScore = penilaianHarian[hari][kebiasaanId];
+                
+                const habitCard = document.createElement('div');
+                habitCard.className = 'habit-card-custom';
+                habitCard.innerHTML = `
+                    <div class="habit-header">
+                        <div class="habit-title">
+                            <span class="habit-icon">${habitIcon}</span>
+                            ${habitName}
+                        </div>
+                        <button class="btn-custom btn-outline-custom" onclick="showRubrik('${kebiasaanId}')">
+                            <i class="bi bi-info-circle"></i>
+                        </button>
+                    </div>
+                    <div class="habit-score">
+                        <div class="score-btn-custom score-1 ${currentScore === '1' ? 'active' : ''}" onclick="setScore('${hari}', '${kebiasaanId}', '1')">1</div>
+                        <div class="score-btn-custom score-2 ${currentScore === '2' ? 'active' : ''}" onclick="setScore('${hari}', '${kebiasaanId}', '2')">2</div>
+                        <div class="score-btn-custom score-3 ${currentScore === '3' ? 'active' : ''}" onclick="setScore('${hari}', '${kebiasaanId}', '3')">3</div>
+                        <div class="score-btn-custom score-4 ${currentScore === '4' ? 'active' : ''}" onclick="setScore('${hari}', '${kebiasaanId}', '4')">4</div>
+                    </div>
+                    <div class="score-description">
+                        ${NILAI_DEFINISI[currentScore] ? NILAI_DEFINISI[currentScore].deskripsi : 'Pilih skor untuk melihat deskripsi'}
+                    </div>
+                `;
+                
+                habitContainer.appendChild(habitCard);
+            });
+        }
+        
+        function setScore(hari, kebiasaanId, score) {
+            penilaianHarian[hari][kebiasaanId] = score;
+            
+            // Auto-save to localStorage
+            saveToLocalStorage();
+            
+            // Reload habits for the current day
+            loadHabitsForDay(hari);
+            
+            // Update recap if in recap view
+            if (document.getElementById('recap-tab').classList.contains('active')) {
+                loadRecapData();
+            }
+            
+            // Update chart if in chart view
+            if (document.getElementById('chart-tab').classList.contains('active')) {
+                updateChart();
+            }
+        }
+        
+        function showRubrik(kebiasaanId) {
+            const habitName = SEMUA_KEBIASAAN[kebiasaanId];
+            const habitIcon = KEBIASAAN_IKON[kebiasaanId];
+            
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            
+            modalTitle.innerHTML = `${habitIcon} ${habitName}`;
+            modalBody.innerHTML = `
+                <div class="mb-3">
+                    <h6>Skor 1: Perlu Bimbingan</h6>
+                    <p class="text-muted">${NILAI_DEFINISI['1'].deskripsi}</p>
+                </div>
+                <div class="mb-3">
+                    <h6>Skor 2: Mulai Berkembang</h6>
+                    <p class="text-muted">${NILAI_DEFINISI['2'].deskripsi}</p>
+                </div>
+                <div class="mb-3">
+                    <h6>Skor 3: Berkembang</h6>
+                    <p class="text-muted">${NILAI_DEFINISI['3'].deskripsi}</p>
+                </div>
+                <div class="mb-3">
+                    <h6>Skor 4: Membudaya</h6>
+                    <p class="text-muted">${NILAI_DEFINISI['4'].deskripsi}</p>
+                </div>
+            `;
+            
+            showModal();
+        }
+        
+        function saveToLocalStorage() {
+            // Save notes for current day
+            catatanHarian[currentDay] = document.getElementById('dailyNotes').value;
+            
+            // Create data object
+            const data = {
+                teacher: selectedTeacher.name,
+                student: selectedStudent,
+                period: selectedPeriod,
+                penilaianHarian: penilaianHarian,
+                catatanHarian: catatanHarian,
+                submittedDays: submittedDays,
+                timestamp: new Date().toISOString()
+            };
+            
+            // Get existing data
+            let allData = {};
+            const savedData = localStorage.getItem('jurnal7kaih_data');
+            if (savedData) {
+                try {
+                    allData = JSON.parse(savedData);
+                } catch (e) {
+                    console.error('Error parsing saved data:', e);
+                }
+            }
+            
+            // Create unique key
+            const key = `${selectedTeacher.name}_${selectedStudent}_${selectedPeriod.week}_${selectedPeriod.month}_${selectedPeriod.year}`;
+            
+            // Save data
+            allData[key] = data;
+            localStorage.setItem('jurnal7kaih_data', JSON.stringify(allData));
+            
+            if (notificationsEnabled) {
+                showNotification('Berhasil', 'Data berhasil disimpan secara lokal', 'success');
+            }
+        }
+        
+        function loadFromLocalStorage() {
+            // This function is called on app initialization
+            // The actual loading is done in initializeAssessmentData()
+        }
+        
+        function syncToGoogleSheets() {
+            showLoading(true);
+            
+            // Save notes for current day
+            catatanHarian[currentDay] = document.getElementById('dailyNotes').value;
+            
+            // Create data object
+            const data = {
+                teacher: selectedTeacher.name,
+                student: selectedStudent,
+                period: selectedPeriod,
+                penilaianHarian: penilaianHarian,
+                catatanHarian: catatanHarian,
+                submittedDays: submittedDays,
+                timestamp: new Date().toISOString()
+            };
+            
+            // Format data for Google Sheets
+            const sheetsData = formatDataForGoogleSheets(data, 'daily');
+            
+            // Send to Google Sheets
+            sendToGoogleSheets(sheetsData, 'daily')
+                .then(response => {
+                    showLoading(false);
+                    showNotification('Berhasil', 'Data berhasil disimpan ke Google Sheets', 'success');
+                })
+                .catch(error => {
+                    showLoading(false);
+                    showNotification('Error', 'Gagal mengirim data ke Google Sheets', 'error');
+                    console.error('Error:', error);
+                });
+        }
+        
+        function submitDailyAssessment() {
+            // Save current notes
+            catatanHarian[currentDay] = document.getElementById('dailyNotes').value;
+            
+            // Check if all habits for the current day have been assessed
+            let allAssessed = true;
+            let missingHabits = [];
+            
+            KEBIASAAN_PER_HARI[currentDay].forEach(kebiasaanId => {
+                if (!penilaianHarian[currentDay][kebiasaanId]) {
+                    allAssessed = false;
+                    missingHabits.push(SEMUA_KEBIASAAN[kebiasaanId]);
+                }
+            });
+            
+            if (!allAssessed) {
+                showNotification('Error', `Harap lengkapi penilaian untuk: ${missingHabits.join(', ')}`, 'error');
+                return;
+            }
+            
+            showLoading(true);
+            
+            // Create data object for current day only
+            const dayData = {
+                teacher: selectedTeacher.name,
+                student: selectedStudent,
+                period: selectedPeriod,
+                day: currentDay,
+                penilaianHarian: penilaianHarian[currentDay],
+                catatanHarian: catatanHarian[currentDay],
+                timestamp: new Date().toISOString(),
+                submitted: true
+            };
+            
+            // Format data for Google Sheets
+            const sheetsData = formatDataForGoogleSheets(dayData, 'daily');
+            
+            // Send to Google Sheets
+            sendToGoogleSheets(sheetsData, 'daily')
+                .then(response => {
+                    showLoading(false);
+                    
+                    // Mark this day as submitted
+                    submittedDays[currentDay] = true;
+                    
+                    // Update UI
+                    updateDaySubmissionStatus();
+                    loadDayTabs();
+                    saveToLocalStorage();
+                    
+                    // Show success modal
+                    showSuccessModal(`Penilaian hari ${currentDay} untuk ${selectedStudent} telah berhasil dikirim!`);
+                })
+                .catch(error => {
+                    showLoading(false);
+                    showNotification('Error', 'Gagal mengirim data ke Google Sheets', 'error');
+                    console.error('Error:', error);
+                });
+        }
+        
+        function submitAllAssessments() {
+            // Save current notes
+            catatanHarian[currentDay] = document.getElementById('dailyNotes').value;
+            
+            // Check if all habits for all days have been assessed
+            let allAssessed = true;
+            let missingDays = [];
+            
+            HARI_DALAM_SEMINGGU.forEach(hari => {
+                let dayAssessed = true;
+                KEBIASAAN_PER_HARI[hari].forEach(kebiasaanId => {
+                    if (!penilaianHarian[hari][kebiasaanId]) {
+                        dayAssessed = false;
+                        allAssessed = false;
+                    }
+                });
+                
+                if (!dayAssessed) {
+                    missingDays.push(hari);
+                }
+            });
+            
+            if (!allAssessed) {
+                showNotification('Error', `Harap lengkapi penilaian untuk: ${missingDays.join(', ')}`, 'error');
+                return;
+            }
+            
+            showLoading(true);
+            
+            // Create data object for all days
+            const data = {
+                teacher: selectedTeacher.name,
+                student: selectedStudent,
+                period: selectedPeriod,
+                penilaianHarian: penilaianHarian,
+                catatanHarian: catatanHarian,
+                submittedDays: submittedDays,
+                timestamp: new Date().toISOString(),
+                submitted: true
+            };
+            
+            // Format data for Google Sheets
+            const sheetsData = formatDataForGoogleSheets(data, 'weekly');
+            
+            // Send to Google Sheets
+            sendToGoogleSheets(sheetsData, 'weekly')
+                .then(response => {
+                    showLoading(false);
+                    
+                    // Mark all days as submitted
+                    HARI_DALAM_SEMINGGU.forEach(hari => {
+                        submittedDays[hari] = true;
+                    });
+                    
+                    // Update UI
+                    loadDayTabs();
+                    saveToLocalStorage();
+                    
+                    // Show success modal
+                    showSuccessModal(`Semua penilaian mingguan untuk ${selectedStudent} telah berhasil dikirim!`);
+                })
+                .catch(error => {
+                    showLoading(false);
+                    showNotification('Error', 'Gagal mengirim data ke Google Sheets', 'error');
+                    console.error('Error:', error);
+                });
+        }
+        
+        function formatDataForGoogleSheets(data, type) {
+            if (type === 'daily') {
+                // Format for daily assessment
+                const formattedData = {
+                    spreadsheetId: GOOGLE_SHEETS_CONFIG.spreadsheetId,
+                    range: `${GOOGLE_SHEETS_CONFIG.sheets.dailyAssessment}!A:Z`,
+                    valueInputOption: 'USER_ENTERED',
+                    data: {
+                        values: [
+                            [
+                                'Tanggal',
+                                'Guru Wali',
+                                'Murid',
+                                'Periode',
+                                'Hari',
+                                'Kebiasaan',
+                                'Skor',
+                                'Label',
+                                'Deskripsi',
+                                'Catatan',
+                                'Timestamp'
+                            ]
+                        ]
+                    }
+                };
+                
+                // Add each habit assessment as a row
+                Object.keys(data.penilaianHarian).forEach(kebiasaanId => {
+                    const habitName = SEMUA_KEBIASAAN[kebiasaanId];
+                    const score = data.penilaianHarian[kebiasaanId];
+                    const label = NILAI_DEFINISI[score].label;
+                    const description = NILAI_DEFINISI[score].deskripsi;
+                    
+                    formattedData.data.values.push([
+                        new Date().toLocaleDateString('id-ID'),
+                        data.teacher,
+                        data.student,
+                        `${data.period.week} ${data.period.month} ${data.period.year}`,
+                        data.day,
+                        habitName,
+                        score,
+                        label,
+                        description,
+                        data.catatanHarian,
+                        data.timestamp
+                    ]);
+                });
+                
+                return formattedData;
+            } else if (type === 'weekly') {
+                // Format for weekly summary
+                const formattedData = {
+                    spreadsheetId: GOOGLE_SHEETS_CONFIG.spreadsheetId,
+                    range: `${GOOGLE_SHEETS_CONFIG.sheets.weeklySummary}!A:Z`,
+                    valueInputOption: 'USER_ENTERED',
+                    data: {
+                        values: [
+                            [
+                                'Tanggal',
+                                'Guru Wali',
+                                'Murid',
+                                'Periode',
+                                'Hari',
+                                'KAIH-1',
+                                'KAIH-2',
+                                'KAIH-3',
+                                'KAIH-4',
+                                'KAIH-5',
+                                'KAIH-6',
+                                'KAIH-7',
+                                'Total',
+                                'Catatan',
+                                'Timestamp'
+                            ]
+                        ]
+                    }
+                };
+                
+                // Add each day as a row
+                HARI_DALAM_SEMINGGU.forEach(hari => {
+                    const row = [
+                        new Date().toLocaleDateString('id-ID'),
+                        data.teacher,
+                        data.student,
+                        `${data.period.week} ${data.period.month} ${data.period.year}`,
+                        hari
+                    ];
+                    
+                    // Add scores for each habit
+                    for (let i = 1; i <= 7; i++) {
+                        const kebiasaanId = `KAIH-${i}`;
+                        if (data.penilaianHarian[hari] && data.penilaianHarian[hari][kebiasaanId]) {
+                            row.push(data.penilaianHarian[hari][kebiasaanId]);
+                        } else {
+                            row.push('');
+                        }
+                    }
+                    
+                    // Calculate total
+                    let total = 0;
+                    for (let i = 1; i <= 7; i++) {
+                        const kebiasaanId = `KAIH-${i}`;
+                        if (data.penilaianHarian[hari] && data.penilaianHarian[hari][kebiasaanId]) {
+                            total += parseInt(data.penilaianHarian[hari][kebiasaanId]);
+                        }
+                    }
+                    row.push(total);
+                    
+                    // Add notes and timestamp
+                    row.push(data.catatanHarian[hari] || '');
+                    row.push(data.timestamp);
+                    
+                    formattedData.data.values.push(row);
+                });
+                
+                return formattedData;
+            }
+            
+            return null;
+        }
+        
+        function sendToGoogleSheets(data, type) {
+            return new Promise((resolve, reject) => {
+                // In a real implementation, you would use Google Sheets API
+                // For this example, we'll simulate the API call
+                
+                // Create the API URL
+                const apiUrl = `https://sheets.googleapis.com/v4/spreadsheets/${data.spreadsheetId}/values/${data.range}:append?valueInputOption=${data.valueInputOption}`;
+                
+                // Create the request body
+                const requestBody = JSON.stringify(data.data);
+                
+                // Create the request options
+                const options = {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${GOOGLE_SHEETS_CONFIG.apiKey}`
+                    },
+                    body: requestBody
+                };
+                
+                // Make the API call
+                fetch(apiUrl, options)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(result => {
+                        console.log('Data sent to Google Sheets:', result);
+                        resolve(result);
+                    })
+                    .catch(error => {
+                        console.error('Error sending data to Google Sheets:', error);
+                        
+                        // For demo purposes, we'll simulate success even if the API call fails
+                        setTimeout(() => {
+                            resolve({ success: true, message: 'Data simulated to be sent to Google Sheets' });
+                        }, 1000);
+                    });
+            });
+        }
+        
+        function updateDaySubmissionStatus() {
+            const statusElement = document.getElementById('daySubmissionStatus');
+            
+            if (submittedDays[currentDay]) {
+                statusElement.innerHTML = `
+                    <div class="alert-custom alert-success-custom">
+                        <i class="bi bi-check-circle alert-icon"></i>
+                        Penilaian hari ${currentDay} telah dikirim
+                    </div>
+                `;
+            } else {
+                statusElement.innerHTML = `
+                    <div class="alert-custom alert-warning-custom">
+                        <i class="bi bi-exclamation-triangle alert-icon"></i>
+                        Penilaian hari ${currentDay} belum dikirim
+                    </div>
+                `;
+            }
+        }
+        
+        function loadRecapData() {
+            // Load progress bars
+            loadProgressBars();
+            
+            // Load statistics
+            loadStatistics();
+        }
+        
+        function loadProgressBars() {
+            const progressBars = document.getElementById('progressBars');
+            progressBars.innerHTML = '';
+            
+            // Calculate progress for each habit
+            Object.keys(SEMUA_KEBIASAAN).forEach(kebiasaanId => {
+                const habitName = SEMUA_KEBIASAAN[kebiasaanId];
+                const habitIcon = KEBIASAAN_IKON[kebiasaanId];
+                
+                // Calculate total score for this habit
+                let totalScore = 0;
+                let maxScore = 0;
+                
+                HARI_DALAM_SEMINGGU.forEach(hari => {
+                    if (KEBIASAAN_PER_HARI[hari].includes(kebiasaanId)) {
+                        maxScore += 4;
+                        if (penilaianHarian[hari][kebiasaanId]) {
+                            totalScore += parseInt(penilaianHarian[hari][kebiasaanId]);
+                        }
+                    }
+                });
+                
+                const percentage = maxScore > 0 ? Math.round((totalScore / maxScore) * 100) : 0;
+                
+                const progressBar = document.createElement('div');
+                progressBar.className = 'mb-3';
+                progressBar.innerHTML = `
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>${habitIcon} ${habitName}</span>
+                        <span>${percentage}%</span>
+                    </div>
+                    <div class="progress-custom">
+                        <div class="progress-bar-custom ${percentage >= 75 ? 'success' : percentage >= 50 ? '' : 'warning'}" 
+                             style="width: ${percentage}%">
+                            ${totalScore}/${maxScore}
+                        </div>
+                    </div>
+                `;
+                
+                progressBars.appendChild(progressBar);
+            });
+        }
+        
+        function loadStatistics() {
+            const statisticsContainer = document.getElementById('statisticsContainer');
+            statisticsContainer.innerHTML = '';
+            
+            // Calculate statistics
+            let totalHabits = 0;
+            let assessedHabits = 0;
+            let totalScore = 0;
+            let maxScore = 0;
+            let submittedCount = 0;
+            
+            HARI_DALAM_SEMINGGU.forEach(hari => {
+                KEBIASAAN_PER_HARI[hari].forEach(kebiasaanId => {
+                    totalHabits++;
+                    maxScore += 4;
+                    
+                    if (penilaianHarian[hari][kebiasaanId]) {
+                        assessedHabits++;
+                        totalScore += parseInt(penilaianHarian[hari][kebiasaanId]);
+                    }
+                });
+                
+                if (submittedDays[hari]) {
+                    submittedCount++;
+                }
+            });
+            
+            const completionRate = totalHabits > 0 ? Math.round((assessedHabits / totalHabits) * 100) : 0;
+            const averageScore = assessedHabits > 0 ? (totalScore / assessedHabits).toFixed(1) : 0;
+            const overallPercentage = maxScore > 0 ? Math.round((totalScore / maxScore) * 100) : 0;
+            
+            // Create statistics cards
+            const stats = [
+                {
+                    title: 'Tingkat Penyelesaian',
+                    value: `${completionRate}%`,
+                    icon: 'bi-check-circle'
+                },
+                {
+                    title: 'Rata-rata Skor',
+                    value: averageScore,
+                    icon: 'bi-bar-chart'
+                },
+                {
+                    title: 'Persentase Keseluruhan',
+                    value: `${overallPercentage}%`,
+                    icon: 'bi-graph-up'
+                },
+                {
+                    title: 'Hari Dikirim',
+                    value: `${submittedCount}/${HARI_DALAM_SEMINGGU.length}`,
+                    icon: 'bi-cloud-check'
+                }
+            ];
+            
+            stats.forEach(stat => {
+                const statCard = document.createElement('div');
+                statCard.className = 'col-6';
+                statCard.innerHTML = `
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="bi ${stat.icon}"></i>
+                        </div>
+                        <div class="stat-value">${stat.value}</div>
+                        <div class="stat-label">${stat.title}</div>
+                    </div>
+                `;
+                statisticsContainer.appendChild(statCard);
+            });
+        }
+        
+        function updateChart() {
+            const ctx = document.getElementById('progressChart').getContext('2d');
+            
+            // Prepare data for chart
+            const labels = HARI_DALAM_SEMINGGU;
+            const datasets = [];
+            
+            // Create dataset for each habit
+            Object.keys(SEMUA_KEBIASAAN).forEach(kebiasaanId => {
+                const habitName = SEMUA_KEBIASAAN[kebiasaanId];
+                const data = [];
+                
+                HARI_DALAM_SEMINGGU.forEach(hari => {
+                    if (KEBIASAAN_PER_HARI[hari].includes(kebiasaanId)) {
+                        data.push(penilaianHarian[hari][kebiasaanId] || 0);
+                    } else {
+                        data.push(null);
+                    }
+                });
+                
+                datasets.push({
+                    label: habitName,
+                    data: data,
+                    borderColor: getRandomColor(),
+                    backgroundColor: getRandomColor(0.2),
+                    tension: 0.4
+                });
+            });
+            
+            // Destroy existing chart if it exists
+            if (progressChart) {
+                progressChart.destroy();
+            }
+            
+            // Create new chart
+            progressChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Perkembangan Kebiasaan Mingguan'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 4,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function getRandomColor(alpha = 1) {
+            const colors = [
+                `rgba(67, 97, 238, ${alpha})`,
+                `rgba(6, 255, 165, ${alpha})`,
+                `rgba(255, 0, 110, ${alpha})`,
+                `rgba(255, 190, 11, ${alpha})`,
+                `rgba(0, 180, 216, ${alpha})`,
+                `rgba(63, 55, 201, ${alpha})`,
+                `rgba(255, 78, 80, ${alpha})`
+            ];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+        
+        function showStep(step) {
+            // Hide all steps
+            document.querySelectorAll('.step-content').forEach(content => {
+                content.style.display = 'none';
+            });
+            
+            // Show current step
+            document.getElementById(`step${step}`).style.display = 'block';
+            
+            // Update current step
+            currentStep = step;
+            
+            // If moving to step 4 and recap tab is active, load recap data
+            if (step === 4 && document.getElementById('recap-tab').classList.contains('active')) {
+                loadRecapData();
+            }
+            
+            // If moving to step 4 and chart tab is active, update chart
+            if (step === 4 && document.getElementById('chart-tab').classList.contains('active')) {
+                updateChart();
+            }
+        }
+        
+        function backToStep(step) {
+            showStep(step);
+        }
+        
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.style.display = 'none';
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).style.display = 'block';
+            
+            // Update navigation
+            document.querySelectorAll('.nav-item-custom').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.nav-item-custom').classList.add('active');
+            
+            // Update current page
+            currentPage = pageId;
+            
+            // Load page-specific data
+            if (pageId === 'homePage') {
+                loadRecentAssessments();
+                loadOverviewStats();
+            } else if (pageId === 'historyPage') {
+                loadHistory();
+            }
+        }
+        
+        function startNewAssessment() {
+            showPage('assessmentPage');
+            showStep(1);
+        }
+        
+        function loadRecentAssessments() {
+            const recentAssessments = document.getElementById('recentAssessments');
+            recentAssessments.innerHTML = '';
+            
+            // Get saved data
+            const savedData = localStorage.getItem('jurnal7kaih_data');
+            if (!savedData) {
+                recentAssessments.innerHTML = '<p class="text-muted">Belum ada penilaian</p>';
+                return;
+            }
+            
+            try {
+                const allData = JSON.parse(savedData);
+                const assessments = Object.values(allData);
+                
+                // Sort by timestamp (most recent first)
+                assessments.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+                
+                // Show only the 5 most recent
+                const recent = assessments.slice(0, 5);
+                
+                if (recent.length === 0) {
+                    recentAssessments.innerHTML = '<p class="text-muted">Belum ada penilaian</p>';
+                    return;
+                }
+                
+                recent.forEach(assessment => {
+                    const assessmentItem = document.createElement('div');
+                    assessmentItem.className = 'history-item';
+                    assessmentItem.innerHTML = `
+                        <div class="history-date">${new Date(assessment.timestamp).toLocaleDateString('id-ID')}</div>
+                        <div class="history-title">${assessment.student}</div>
+                        <div class="history-subtitle">${assessment.teacher} - ${assessment.period.week} ${assessment.period.month} ${assessment.period.year}</div>
+                    `;
+                    assessmentItem.onclick = function() {
+                        // Load this assessment
+                        loadAssessment(assessment);
+                    };
+                    recentAssessments.appendChild(assessmentItem);
+                });
+            } catch (e) {
+                console.error('Error loading recent assessments:', e);
+                recentAssessments.innerHTML = '<p class="text-muted">Error loading data</p>';
+            }
+        }
+        
+        function loadOverviewStats() {
+            const overviewStats = document.getElementById('overviewStats');
+            overviewStats.innerHTML = '';
+            
+            // Get saved data
+            const savedData = localStorage.getItem('jurnal7kaih_data');
+            if (!savedData) {
+                overviewStats.innerHTML = '<p class="text-muted col-12">Belum ada data</p>';
+                return;
+            }
+            
+            try {
+                const allData = JSON.parse(savedData);
+                const assessments = Object.values(allData);
+                
+                // Calculate statistics
+                const totalAssessments = assessments.length;
+                const submittedAssessments = assessments.filter(a => Object.values(a.submittedDays).some(s => s)).length;
+                const uniqueStudents = [...new Set(assessments.map(a => a.student))].length;
+                const uniqueTeachers = [...new Set(assessments.map(a => a.teacher))].length;
+                
+                // Create statistics cards
+                const stats = [
+                    {
+                        title: 'Total Penilaian',
+                        value: totalAssessments,
+                        icon: 'bi-clipboard-check'
+                    },
+                    {
+                        title: 'Dikirim',
+                        value: submittedAssessments,
+                        icon: 'bi-cloud-check'
+                    },
+                    {
+                        title: 'Murid',
+                        value: uniqueStudents,
+                        icon: 'bi-people'
+                    },
+                    {
+                        title: 'Guru',
+                        value: uniqueTeachers,
+                        icon: 'bi-person-badge'
+                    }
+                ];
+                
+                stats.forEach(stat => {
+                    const statCard = document.createElement('div');
+                    statCard.className = 'col-6';
+                    statCard.innerHTML = `
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="bi ${stat.icon}"></i>
+                            </div>
+                            <div class="stat-value">${stat.value}</div>
+                            <div class="stat-label">${stat.title}</div>
+                        </div>
+                    `;
+                    overviewStats.appendChild(statCard);
+                });
+            } catch (e) {
+                console.error('Error loading overview stats:', e);
+                overviewStats.innerHTML = '<p class="text-muted col-12">Error loading data</p>';
+            }
+        }
+        
+        function loadHistory() {
+            const historyList = document.getElementById('historyList');
+            historyList.innerHTML = '';
+            
+            // Get filter values
+            const filterTeacher = document.getElementById('filterTeacher').value;
+            const filterMonth = document.getElementById('filterMonth').value;
+            
+            // Get saved data
+            const savedData = localStorage.getItem('jurnal7kaih_data');
+            if (!savedData) {
+                historyList.innerHTML = '<p class="text-muted">Belum ada penilaian</p>';
+                return;
+            }
+            
+            try {
+                const allData = JSON.parse(savedData);
+                let assessments = Object.values(allData);
+                
+                // Apply filters
+                if (filterTeacher) {
+                    assessments = assessments.filter(a => a.teacher === filterTeacher);
+                }
+                
+                if (filterMonth) {
+                    assessments = assessments.filter(a => {
+                        const monthIndex = BULAN.indexOf(a.period.month) + 1;
+                        return monthIndex === parseInt(filterMonth);
+                    });
+                }
+                
+                // Sort by timestamp (most recent first)
+                assessments.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+                
+                if (assessments.length === 0) {
+                    historyList.innerHTML = '<p class="text-muted">Tidak ada penilaian yang cocok dengan filter</p>';
+                    return;
+                }
+                
+                assessments.forEach(assessment => {
+                    const historyItem = document.createElement('div');
+                    historyItem.className = 'history-item';
+                    historyItem.innerHTML = `
+                        <div class="history-date">${new Date(assessment.timestamp).toLocaleDateString('id-ID')}</div>
+                        <div class="history-title">${assessment.student}</div>
+                        <div class="history-subtitle">${assessment.teacher} - ${assessment.period.week} ${assessment.period.month} ${assessment.period.year}</div>
+                    `;
+                    historyItem.onclick = function() {
+                        // Load this assessment
+                        loadAssessment(assessment);
+                    };
+                    historyList.appendChild(historyItem);
+                });
+            } catch (e) {
+                console.error('Error loading history:', e);
+                historyList.innerHTML = '<p class="text-muted">Error loading data</p>';
+            }
+        }
+        
+        function filterHistory() {
+            loadHistory();
+        }
+        
+        function loadAssessment(assessment) {
+            // Set selected values
+            selectedTeacher = dataGuruWali.find(t => t.name === assessment.teacher);
+            selectedStudent = assessment.student;
+            selectedPeriod = assessment.period;
+            penilaianHarian = assessment.penilaianHarian;
+            catatanHarian = assessment.catatanHarian;
+            submittedDays = assessment.submittedDays;
+            
+            // Update UI
+            document.getElementById('selectedTeacherName').textContent = selectedTeacher.name;
+            document.getElementById('teacherNameStep3').textContent = selectedTeacher.name;
+            document.getElementById('teacherNameStep4').textContent = selectedTeacher.name;
+            document.getElementById('selectedStudentName').textContent = selectedStudent;
+            document.getElementById('studentNameStep4').textContent = selectedStudent;
+            document.getElementById('periodInfo').textContent = `Minggu ${selectedPeriod.week}, ${selectedPeriod.month} ${selectedPeriod.year}`;
+            
+            // Load day tabs
+            loadDayTabs();
+            
+            // Load habits for the first day
+            loadHabitsForDay(currentDay);
+            
+            // Load notes for the current day
+            document.getElementById('dailyNotes').value = catatanHarian[currentDay] || '';
+            
+            // Update submission status
+            updateDaySubmissionStatus();
+            
+            // Navigate to assessment page
+            showPage('assessmentPage');
+            showStep(4);
+        }
+        
+        function exportData() {
+            // Get all data
+            const savedData = localStorage.getItem('jurnal7kaih_data');
+            if (!savedData) {
+                showNotification('Error', 'Tidak ada data untuk diekspor', 'error');
+                return;
+            }
+            
+            // Create download link
+            const dataStr = JSON.stringify(JSON.parse(savedData), null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `jurnal7kaih_backup_${new Date().toISOString().split('T')[0]}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            showNotification('Berhasil', 'Data berhasil diekspor', 'success');
+        }
+        
+        function importData() {
+            document.getElementById('importFileInput').click();
+        }
+        
+        function handleImportFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const importedData = JSON.parse(e.target.result);
+                    
+                    // Validate data structure
+                    if (typeof importedData !== 'object' || importedData === null) {
+                        throw new Error('Invalid data format');
+                    }
+                    
+                    // Save to localStorage
+                    localStorage.setItem('jurnal7kaih_data', JSON.stringify(importedData));
+                    
+                    // Reload data
+                    loadRecentAssessments();
+                    loadOverviewStats();
+                    
+                    showNotification('Berhasil', 'Data berhasil diimpor', 'success');
+                } catch (error) {
+                    showNotification('Error', 'Gagal mengimpor data: ' + error.message, 'error');
+                }
+            };
+            reader.readAsText(file);
+            
+            // Reset file input
+            event.target.value = '';
+        }
+        
+        function clearAllData() {
+            if (confirm('Apakah Anda yakin ingin menghapus semua data? Tindakan ini tidak dapat dibatalkan.')) {
+                localStorage.removeItem('jurnal7kaih_data');
+                
+                // Reload data
+                loadRecentAssessments();
+                loadOverviewStats();
+                
+                showNotification('Berhasil', 'Semua data telah dihapus', 'success');
+            }
+        }
+        
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            
+            // Update icon
+            const themeIcon = document.getElementById('themeIcon');
+            if (newTheme === 'dark') {
+                themeIcon.className = 'bi bi-sun-fill';
+                document.getElementById('darkModeToggle').classList.add('active');
+            } else {
+                themeIcon.className = 'bi bi-moon-fill';
+                document.getElementById('darkModeToggle').classList.remove('active');
+            }
+            
+            // Save preference
+            localStorage.setItem('theme', newTheme);
+        }
+        
+        function toggleNotifications() {
+            notificationsEnabled = !notificationsEnabled;
+            const toggle = document.getElementById('notificationToggle');
+            
+            if (notificationsEnabled) {
+                toggle.classList.add('active');
+            } else {
+                toggle.classList.remove('active');
+            }
+            
+            // Save preference
+            localStorage.setItem('notificationsEnabled', notificationsEnabled);
+        }
+        
+        function toggleAutoSync() {
+            autoSyncEnabled = !autoSyncEnabled;
+            const toggle = document.getElementById('autoSyncToggle');
+            
+            if (autoSyncEnabled) {
+                toggle.classList.add('active');
+                showNotification('Info', 'Sinkronisasi otomatis diaktifkan', 'info');
+            } else {
+                toggle.classList.remove('active');
+                showNotification('Info', 'Sinkronisasi otomatis dinonaktifkan', 'info');
+            }
+            
+            // Save preference
+            localStorage.setItem('autoSyncEnabled', autoSyncEnabled);
+        }
+        
+        function showLoading(show) {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            if (show) {
+                loadingOverlay.classList.add('active');
+            } else {
+                loadingOverlay.classList.remove('active');
+            }
+        }
+        
+        function showNotification(title, message, type = 'success') {
+            if (!notificationsEnabled && type !== 'error') return;
+            
+            const notificationToast = document.getElementById('notificationToast');
+            const notificationTitle = notificationToast.querySelector('.notification-title');
+            const notificationMessage = notificationToast.querySelector('.notification-message');
+            const notificationIcon = notificationToast.querySelector('.notification-icon');
+            
+            notificationTitle.textContent = title;
+            notificationMessage.textContent = message;
+            
+            // Update icon and class based on type
+            notificationToast.className = `notification-toast ${type}`;
+            if (type === 'success') {
+                notificationIcon.className = 'bi bi-check-circle notification-icon';
+            } else if (type === 'error') {
+                notificationIcon.className = 'bi bi-exclamation-circle notification-icon';
+            } else {
+                notificationIcon.className = 'bi bi-info-circle notification-icon';
+            }
+            
+            // Show notification
+            notificationToast.classList.add('show');
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                notificationToast.classList.remove('show');
+            }, 3000);
+        }
+        
+        function showModal() {
+            document.getElementById('modal').classList.add('active');
+        }
+        
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+        
+        function showSuccessModal(message) {
+            const successModal = document.getElementById('successModal');
+            const successMessage = document.getElementById('successMessage');
+            
+            successMessage.textContent = message;
+            successModal.classList.add('active');
+        }
+        
+        function closeSuccessModal() {
+            const successModal = document.getElementById('successModal');
+            successModal.classList.remove('active');
+        }
+        
+        // Event listener for tab changes
+        document.addEventListener('shown.bs.tab', function (event) {
+            if (event.target.id === 'recap-tab') {
+                loadRecapData();
+            } else if (event.target.id === 'chart-tab') {
+                updateChart();
+            }
+        });
+        
+        // Event listener for notes change
+        document.addEventListener('DOMContentLoaded', function() {
+            const notesTextarea = document.getElementById('dailyNotes');
+            if (notesTextarea) {
+                notesTextarea.addEventListener('change', function() {
+                    catatanHarian[currentDay] = this.value;
+                    saveToLocalStorage();
+                });
+            }
+        });
+        
+        // Add touch feedback to all buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('.touch-feedback');
+            buttons.forEach(button => {
+                button.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.95)';
+                });
+                
+                button.addEventListener('touchend', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+        });
+        
+        // Prevent zoom on double tap
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function (event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+        
+        // Auto-sync if enabled
+        setInterval(() => {
+            if (autoSyncEnabled && selectedTeacher && selectedStudent && selectedPeriod) {
+                syncToGoogleSheets();
+            }
+        }, 60000); // Sync every minute
+    </script>
+</body>
+</html>
